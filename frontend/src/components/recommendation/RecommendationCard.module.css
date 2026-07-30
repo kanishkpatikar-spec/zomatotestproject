@@ -1,0 +1,204 @@
+.recCard {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+  animation: cardSlideIn 0.4s ease both;
+}
+
+.recCard:hover {
+  background: rgba(255, 255, 255, 0.065) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.cardRankBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.gold { color: var(--brand-gold); }
+.silver { color: var(--brand-silver); }
+.bronze { color: var(--brand-bronze); }
+.other { color: rgba(255,255,255,0.5); }
+
+.cardRankBar.gold { background: var(--brand-gold); }
+.cardRankBar.silver { background: var(--brand-silver); }
+.cardRankBar.bronze { background: var(--brand-bronze); }
+.cardRankBar.other { background: rgba(255,255,255,0.2); }
+
+.cardBody {
+  padding: var(--unit-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-md);
+}
+
+@media (min-width: 700px) {
+  .cardBody { flex-direction: row; }
+}
+
+.cardRankArea {
+  flex-shrink: 0;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rankMedal {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  border: 2px solid;
+}
+
+.rankMedal.gold { background: rgba(255, 184, 0, 0.15); border-color: rgba(255,184,0,0.5); }
+.rankMedal.silver { background: rgba(192,192,192,0.15); border-color: rgba(192,192,192,0.5); }
+.rankMedal.bronze { background: rgba(205,127,50,0.15); border-color: rgba(205,127,50,0.5); }
+.rankMedal.other { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); }
+
+.rankLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.cardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--unit-sm);
+}
+
+.cardName {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  line-height: 28px;
+}
+
+.ratingPill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(25, 32, 41, 0.8);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+
+.ratingNum {
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+}
+
+.ratingPill .material-symbols-outlined {
+  font-size: 14px;
+  color: var(--brand-gold);
+  font-variation-settings: 'FILL' 1;
+}
+
+.ratingCount {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.cuisineTag {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.costTag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.costTag .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.budgetBadge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.low { background: rgba(78,222,163,0.1); color: var(--tertiary); border: 1px solid rgba(78,222,163,0.2); }
+.medium { background: rgba(255,184,0,0.1); color: var(--brand-gold); border: 1px solid rgba(255,184,0,0.2); }
+.high { background: rgba(226,55,68,0.1); color: var(--brand-red); border: 1px solid rgba(226,55,68,0.2); }
+
+.cardExplanation {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-surface-variant);
+  border-left: 2px solid rgba(226,55,68,0.4);
+  padding-left: 12px;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.highlightChip {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+}
+
+.featured {
+  border-color: rgba(255,184,0,0.4);
+  color: var(--brand-gold);
+  background: rgba(255,184,0,0.08);
+}

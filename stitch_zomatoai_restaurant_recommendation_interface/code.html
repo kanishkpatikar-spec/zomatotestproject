@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZomatoAI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#080f17",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary-container": "#feb700",
+                        "secondary-fixed-dim": "#ffba20",
+                        "inverse-on-surface": "#2a313b",
+                        "outline-variant": "#5b403f",
+                        "outline": "#ab8987",
+                        "on-primary-container": "#5b000e",
+                        "on-background": "#dce3f0",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-secondary-fixed-variant": "#5e4200",
+                        "surface-container-highest": "#2e353f",
+                        "on-primary-fixed": "#410007",
+                        "on-secondary-container": "#6b4b00",
+                        "secondary-fixed": "#ffdea8",
+                        "tertiary-container": "#00a572",
+                        "surface-dim": "#0d141d",
+                        "background": "#0d141d",
+                        "tertiary": "#4edea3",
+                        "surface-tint": "#ffb3b1",
+                        "on-secondary": "#412d00",
+                        "on-tertiary": "#003824",
+                        "on-surface-variant": "#e4bebc",
+                        "on-primary": "#680011",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#92001c",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary": "#ffb3b1",
+                        "surface-container-high": "#232a34",
+                        "surface-bright": "#333a44",
+                        "secondary": "#ffdb9d",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-surface": "#dce3f0",
+                        "error-container": "#93000a",
+                        "surface-container": "#192029",
+                        "primary-fixed": "#ffdad8",
+                        "on-surface": "#dce3f0",
+                        "surface": "#0d141d",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "inverse-primary": "#bb162c",
+                        "primary-container": "#ff535a",
+                        "surface-container-low": "#151c25",
+                        "on-secondary-fixed": "#271900",
+                        "on-tertiary-container": "#00311f",
+                        "surface-variant": "#2e353f",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "brand-red": "#E23744",
+                        "brand-gold": "#FFB800",
+                        "brand-silver": "#C0C0C0",
+                        "brand-bronze": "#CD7F32"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "card": "16px"
+                    },
+                    "spacing": {
+                        "unit-md": "16px",
+                        "margin-mobile": "20px",
+                        "unit-lg": "32px",
+                        "unit-xs": "4px",
+                        "gutter": "24px",
+                        "unit-sm": "8px",
+                        "columns": "12",
+                        "margin-desktop": "80px",
+                        "unit-xl": "64px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-red {
+            box-shadow: 0 0 12px 2px rgba(226, 55, 68, 0.3);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 8px rgba(255, 184, 0, 0.5);
+        }
+        
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-brand-red/30">
+<!-- TopNavBar -->
+<header class="bg-surface/10 dark:bg-surface-container-lowest/10 backdrop-blur-md sticky full-width top-0 z-50 border-b border-white/10 shadow-sm flex justify-between items-center w-full px-margin-desktop py-unit-md">
+<div class="flex items-center gap-gutter">
+<h1 class="font-display-lg text-headline-md text-on-surface dark:text-on-surface font-bold tracking-tight">ZomatoAI</h1>
+<nav class="hidden md:flex gap-unit-md items-center">
+<span class="text-brand-red font-bold font-label-md cursor-pointer border-b-2 border-brand-red pb-1">AI-Powered Restaurant Recommendations</span>
+</nav>
+</div>
+<div class="flex items-center gap-unit-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5 active:opacity-80">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-white/10 object-cover" data-alt="A small circular avatar placeholder image showing a stylish, abstract, dark-mode 3D render of a futuristic culinary scene. Deep moody lighting with a subtle red rim light. Minimalist and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrHbpdhAXY2etBfxgJgJtZEpw4oYiyuX8q_M6VFGUOFLwhVOGDS8aedrIFXI6HblqduJWheRauwcKt1IFc630i0ptFL_D6vG5EWp-vU84oujr5Ekev0LSicZ3Ejqt10H5fvT_9HRj3CxeTjWpc4rcQQ2QFNIjKQc9FSstaCk1IWv64d1IVjmscc7Fn2YCpt7WzJCEP0Yw2fvaKrk_hrguFETH5e51Tkmo5QUTQTR_CJAzRTOK1aqoUUA"/>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-unit-lg flex gap-gutter">
+<!-- Left Side: Sticky Panel (SideNavBar adapted as a persistent filter panel) -->
+<aside class="w-[380px] shrink-0 sticky top-[100px] self-start h-[calc(100vh-120px)] overflow-y-auto pr-2 pb-8">
+<div class="glass-panel rounded-card p-unit-lg flex flex-col gap-unit-lg h-full border border-white/10">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Find Your Perfect Meal</h2>
+<p class="text-on-surface-variant font-body-md">Curate your taste</p>
+</div>
+<div class="flex flex-col gap-unit-md flex-grow">
+<!-- Location -->
+<div class="flex flex-col gap-unit-sm">
+<label class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Location
+                        </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<select class="w-full bg-surface-container-highest/50 border border-white/10 rounded-lg py-2 pl-10 pr-4 text-on-surface font-body-md focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none appearance-none cursor-pointer">
+<option class="bg-surface-container" value="indiranagar">Indiranagar</option>
+<option class="bg-surface-container" value="koramangala">Koramangala</option>
+<option class="bg-surface-container" value="whitefield">Whitefield</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Budget -->
+<div class="flex flex-col gap-unit-sm">
+<label class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">payments</span> Budget
+                        </label>
+<div class="flex bg-surface-container-highest/30 p-1 rounded-lg border border-white/5">
+<button class="flex-1 py-2 text-center rounded-md text-on-surface-variant hover:bg-white/5 transition-colors font-label-md">Low</button>
+<button class="flex-1 py-2 text-center rounded-md bg-brand-red text-white shadow-sm border border-white/20 font-label-md">Medium</button>
+<button class="flex-1 py-2 text-center rounded-md text-on-surface-variant hover:bg-white/5 transition-colors font-label-md">High</button>
+</div>
+</div>
+<!-- Cuisine -->
+<div class="flex flex-col gap-unit-sm">
+<label class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">restaurant</span> Cuisine
+                        </label>
+<div class="relative">
+<select class="w-full bg-surface-container-highest/50 border border-white/10 rounded-lg py-2 pl-4 pr-10 text-on-surface font-body-md focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none appearance-none cursor-pointer">
+<option class="bg-surface-container" value="any">Any cuisine</option>
+<option class="bg-surface-container" value="italian">Italian</option>
+<option class="bg-surface-container" value="indian">Indian</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Rating -->
+<div class="flex flex-col gap-unit-sm">
+<label class="font-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">star</span> Minimum Rating
+                        </label>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined text-brand-gold text-glow-gold cursor-pointer" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-brand-gold text-glow-gold cursor-pointer" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-brand-gold text-glow-gold cursor-pointer" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-brand-gold text-glow-gold cursor-pointer" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-white/20 cursor-pointer" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface font-label-md ml-2">4.0+</span>
+</div>
+</div>
+<!-- Preferences -->
+<div class="flex flex-col gap-unit-sm">
+<label class="font-label-md text-on-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history_edu</span> Preferences
+                            </div>
+<span class="text-[10px] text-on-surface-variant/50">0 / 500</span>
+</label>
+<textarea class="w-full bg-surface-container-highest/50 border border-white/10 rounded-lg p-3 text-on-surface font-body-md focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none resize-none h-24 placeholder-on-surface-variant/40" placeholder="e.g. 'Looking for a quiet spot with outdoor seating...'"></textarea>
+</div>
+<!-- Slider -->
+<div class="flex flex-col gap-unit-sm mt-2">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-on-surface-variant">Results (Top N)</label>
+<span class="text-brand-red font-label-md">5</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-brand-red" max="10" min="1" type="range" value="5"/>
+</div>
+</div>
+<button class="w-full bg-brand-red hover:bg-brand-red/90 text-white font-label-md py-3 rounded-lg flex items-center justify-center gap-2 transition-all glow-red mt-auto">
+                    ✨ Get Recommendations
+                </button>
+</div>
+</aside>
+<!-- Right Side: Content Area -->
+<section class="flex-grow flex flex-col gap-unit-xl pb-32 w-full overflow-hidden">
+<!-- AI Summary Banner -->
+<div class="relative w-full rounded-card overflow-hidden p-[1px] bg-gradient-to-r from-purple-500/30 via-brand-red/10 to-transparent">
+<div class="bg-surface-dim/80 backdrop-blur-md rounded-[15px] p-unit-md flex items-start gap-4 h-full w-full">
+<div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0 border border-purple-500/30">
+<span class="material-symbols-outlined text-purple-400">auto_awesome</span>
+</div>
+<p class="text-on-surface font-body-lg leading-relaxed pt-1">
+                        Here are the top 5 Italian dining spots in <strong class="text-white font-semibold">Indiranagar</strong> matching your <strong class="text-white font-semibold">medium budget</strong> — each offers an excellent blend of authentic flavors and great ambiance.
+                    </p>
+</div>
+</div>
+<!-- Results Grid/List -->
+<div class="flex flex-col gap-unit-lg">
+<!-- Card 1 -->
+<article class="glass-card rounded-card overflow-hidden hover:bg-white/[0.06] transition-all duration-300 hover:-translate-y-1 relative group">
+<div class="absolute top-0 left-0 w-1 h-full bg-brand-gold"></div>
+<div class="p-unit-lg flex flex-col md:flex-row gap-gutter">
+<!-- Image Area -->
+<div class="w-full md:w-48 h-48 rounded-lg overflow-hidden shrink-0 relative bg-surface-container-highest">
+<img alt="Toit Brewpub" class="w-full h-full object-cover" data-alt="A mouth-watering high-end photograph of an authentic wood-fired pizza being pulled from a glowing oven in a rustic-chic brewery setting. Dark, moody, ambient lighting with warm fire glow. Highly detailed, premium culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7EQj2Ajg8YJ1IEzlZ993UcyhrBTNMLcMW91ZhtkmpaCGRcdCWblq_XHRHIm6h0r6Sf0WJ-0XvEbnNpvnFDKPg7tBHucLeBQiXjWD9tvl97EmhF0SwkrUDxqWcWsnugTZr1v26aQmHN2tFmUGmMgHu2OPtqVIylFST_Rlc10xkljc_j4tF62UXtkCQr_UIBDqxPNzm1St9UAlgocEN8YobqTn4sEqBmG4swPn5s_1S3hvvez08akhyEA"/>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-brand-gold border border-brand-gold/30 px-2 py-1 rounded font-label-sm flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span> #1 Ranked
+                            </div>
+</div>
+<!-- Content Area -->
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display-lg text-[28px] leading-tight text-white m-0">Toit Brewpub</h3>
+<div class="flex items-center gap-1 bg-surface-container/80 px-2 py-1 rounded-md border border-white/5">
+<span class="text-white font-label-md">4.6</span>
+<span class="material-symbols-outlined text-brand-gold text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-[10px] ml-1">(1,450)</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 text-label-sm text-on-surface-variant mb-4">
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Italian</span>
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Continental</span>
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Brewery</span>
+<span class="px-2 py-1 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">payments</span> ₹1,200 for two</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4 border-l-2 border-brand-red/50 pl-3 italic">
+                                    "Known for their iconic wood-fired pizzas and craft beers. The vibrant atmosphere makes it a top pick for a lively evening out."
+                                </p>
+</div>
+<div class="flex gap-2 mt-auto">
+<span class="text-[10px] uppercase tracking-wider text-brand-gold border border-brand-gold/40 px-2 py-1 rounded-full bg-brand-gold/10">Highly Rated</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface border border-white/20 px-2 py-1 rounded-full">Pizza</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface border border-white/20 px-2 py-1 rounded-full">Beer</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card rounded-card overflow-hidden hover:bg-white/[0.06] transition-all duration-300 hover:-translate-y-1 relative group">
+<div class="absolute top-0 left-0 w-1 h-full bg-brand-silver"></div>
+<div class="p-unit-lg flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-48 h-48 rounded-lg overflow-hidden shrink-0 relative bg-surface-container-highest">
+<img alt="Pasta Street" class="w-full h-full object-cover" data-alt="A beautifully plated dish of fresh, handmade tagliatelle pasta with a rich red sauce, set on a dark slate table. Ambient candle lighting creating a cozy, intimate mood. Soft focus background, premium restaurant aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv1KOye-O5_yg6P_4yRPQ0j2kXpfRptqlK074LHXNZ18zTlSlTEFdVaK5LcmoptLUOZNE5TyjYOYlzIJG8S1AR4MCZljL2lGK35Tbiw_nxKnYX1e1bF8mzop3UKCqMlXh3JZObDU5vKEAn1m_XA17AQRg6vSc9JeUDNTh7ogX48ord6DemY5U4XlqJQF6AcSpK3nNJejmGsN-3RfxSpyQ7k9rjpUipcIl6r6t-d7bPw3kbAa-s5hYu1g"/>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-brand-silver border border-brand-silver/30 px-2 py-1 rounded font-label-sm flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span> #2 Ranked
+                            </div>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display-lg text-[28px] leading-tight text-white m-0">Pasta Street</h3>
+<div class="flex items-center gap-1 bg-surface-container/80 px-2 py-1 rounded-md border border-white/5">
+<span class="text-white font-label-md">4.4</span>
+<span class="material-symbols-outlined text-brand-gold text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-[10px] ml-1">(320)</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 text-label-sm text-on-surface-variant mb-4">
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Italian</span>
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Desserts</span>
+<span class="px-2 py-1 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">payments</span> ₹900 for two</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4 border-l-2 border-brand-silver/50 pl-3 italic">
+                                    "A cozy spot specializing in handmade pasta. Perfect for a quieter, more intimate dining experience."
+                                </p>
+</div>
+<div class="flex gap-2 mt-auto">
+<span class="text-[10px] uppercase tracking-wider text-on-surface border border-white/20 px-2 py-1 rounded-full">Fresh Pasta</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface border border-white/20 px-2 py-1 rounded-full">Cozy</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="glass-card rounded-card overflow-hidden hover:bg-white/[0.06] transition-all duration-300 hover:-translate-y-1 relative group">
+<div class="absolute top-0 left-0 w-1 h-full bg-brand-bronze"></div>
+<div class="p-unit-lg flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-48 h-48 rounded-lg overflow-hidden shrink-0 relative bg-surface-container-highest">
+<img alt="Chianti" class="w-full h-full object-cover" data-alt="An elegant fine dining setup featuring a masterfully plated Italian antipasto dish alongside a glass of deep red wine. Dark, sophisticated lighting with crisp highlights on the crystal glass. Luxurious, dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqRIES5S-X9vmi9mdwbRr_syhWyujD4vRy4yut1rLXUVoPTa34ZCIb9K1EJpDvdupVtfFLTipVthBTJ5zcXwczoqH5Y0G_sNpIcSn9dh2vArCjXioBO7c5HxEN6CRnrPWFjAxFaLHPzYKUlBf8r1kEpPd50FuMmQIVgtxkcGS6DHLU3NvL9yLYxBOUe1AGTYhmN80rRmuBkzabpAAvjfUvwaR0tCTRW-ZbExyklpMhkM0f6BNXSdtPcQ"/>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-brand-bronze border border-brand-bronze/30 px-2 py-1 rounded font-label-sm flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span> #3 Ranked
+                            </div>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display-lg text-[28px] leading-tight text-white m-0">Chianti</h3>
+<div class="flex items-center gap-1 bg-surface-container/80 px-2 py-1 rounded-md border border-white/5">
+<span class="text-white font-label-md">4.3</span>
+<span class="material-symbols-outlined text-brand-gold text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-[10px] ml-1">(580)</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 text-label-sm text-on-surface-variant mb-4">
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Italian</span>
+<span class="bg-white/5 px-2 py-1 rounded border border-white/5">Fine Dining</span>
+<span class="px-2 py-1 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">payments</span> ₹1,800 for two</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4 border-l-2 border-brand-bronze/50 pl-3 italic">
+                                    "Stretches the medium budget slightly, but offers elegant plating and an extensive wine selection in a sophisticated setting."
+                                </p>
+</div>
+<div class="flex gap-2 mt-auto">
+<span class="text-[10px] uppercase tracking-wider text-on-surface border border-white/20 px-2 py-1 rounded-full">Wine</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface border border-white/20 px-2 py-1 rounded-full">Fine Dining</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Metadata Footer -->
+<div class="mt-8 pt-4 border-t border-white/5 text-center flex justify-center">
+<p class="text-on-surface-variant/50 text-[11px] font-mono flex items-center gap-2">
+<span>18 candidates considered</span>
+<span>•</span>
+<span>Groq llama-3.3-70b</span>
+<span>•</span>
+<span>2.3s latency</span>
+<span>•</span>
+<span>Filters: not relaxed</span>
+</p>
+</div>
+</section>
+</main>
+<!-- Footer Component from JSON -->
+<footer class="bg-surface-dim/40 backdrop-blur-sm fixed bottom-0 right-0 w-full md:w-[calc(100%-380px)] border-t border-white/5 flex justify-between items-center px-unit-lg py-unit-sm z-40">
+<div class="font-label-md text-on-surface">ZomatoAI v2.4 • Powered by RestaurantGraph LLM</div>
+<nav class="flex gap-4">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-opacity duration-200" href="#">System Status</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-opacity duration-200" href="#">API Docs</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-opacity duration-200" href="#">Privacy</a>
+</nav>
+</footer>
+</body></html>

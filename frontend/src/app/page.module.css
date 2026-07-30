@@ -1,0 +1,152 @@
+.resultsArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-xl);
+  overflow: hidden;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--unit-xl) var(--unit-lg);
+  text-align: center;
+  gap: var(--unit-md);
+  min-height: 400px;
+  animation: fadeIn 0.5s ease;
+}
+
+.emptyStateIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  background: rgba(226, 55, 68, 0.1);
+  border: 1px solid rgba(226, 55, 68, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--unit-sm);
+}
+
+.emptyStateIcon .material-symbols-outlined {
+  font-size: 36px;
+  color: var(--brand-red);
+}
+
+.emptyState h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--on-surface);
+}
+
+.emptyState p {
+  color: var(--on-surface-variant);
+  font-size: 15px;
+  max-width: 380px;
+  opacity: 0.7;
+  line-height: 22px;
+}
+
+.skeletonGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-md);
+  animation: fadeIn 0.3s ease;
+}
+
+.skeletonHeader {
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--glass-1-bg);
+  border: 1px solid var(--glass-1-border);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--unit-sm);
+}
+
+.skeletonCard {
+  border-radius: var(--radius-card);
+  height: 160px;
+  background: var(--glass-1-bg);
+  border: 1px solid var(--glass-1-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.skeletonHeader::after,
+.skeletonCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  animation: shimmer 1.6s infinite;
+  transform: translateX(-100%);
+}
+
+.errorState {
+  background: rgba(147, 0, 10, 0.08);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(226,55,68,0.2);
+  padding: var(--unit-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--unit-md);
+  animation: fadeIn 0.4s ease;
+}
+
+.errorState .material-symbols-outlined {
+  font-size: 40px;
+  color: var(--error);
+}
+
+.errorState h3 {
+  font-size: 18px;
+  color: var(--error);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.errorState p {
+  font-size: 14px;
+  color: var(--on-surface-variant);
+  max-width: 360px;
+}
+
+.btnRetry {
+  background: transparent;
+  border: 1px solid rgba(226,55,68,0.4);
+  border-radius: var(--radius-md);
+  color: var(--brand-red);
+  padding: 8px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnRetry:hover {
+  background: rgba(226,55,68,0.1);
+}
+
+.relaxationBanner {
+  background: rgba(255, 184, 0, 0.08);
+  border: 1px solid rgba(255, 184, 0, 0.25);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--brand-gold);
+  animation: slideDown 0.4s ease;
+  margin-bottom: var(--unit-md);
+}
+
+.relaxationBanner .material-symbols-outlined {
+  font-size: 18px;
+}

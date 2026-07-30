@@ -1,0 +1,22 @@
+# Core application
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+streamlit==1.40.2
+
+# Data pipeline
+datasets==3.2.0
+pandas==2.2.3
+pyarrow==18.1.0
+
+# LLM
+groq==0.13.1
+
+# Configuration & validation
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# Development & testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1

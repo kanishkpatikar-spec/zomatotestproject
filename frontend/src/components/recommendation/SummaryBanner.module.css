@@ -1,0 +1,48 @@
+.summaryBanner {
+  position: relative;
+  border-radius: var(--radius-card);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(130, 80, 255, 0.35) 0%, rgba(226, 55, 68, 0.15) 50%, transparent 100%);
+  animation: slideDown 0.4s ease;
+  margin-bottom: var(--unit-lg);
+}
+
+.summaryBannerInner {
+  background: rgba(13, 20, 29, 0.85);
+  backdrop-filter: blur(16px);
+  border-radius: calc(var(--radius-card) - 1px);
+  padding: var(--unit-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--unit-md);
+}
+
+.summaryIcon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: rgba(130, 80, 255, 0.15);
+  border: 1px solid rgba(130, 80, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summaryIcon .material-symbols-outlined {
+  color: #a78bfa;
+  font-size: 20px;
+  font-variation-settings: 'FILL' 1;
+}
+
+.summaryText {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--on-surface);
+  padding-top: 2px;
+}
+
+.summaryText strong {
+  color: white;
+  font-weight: 600;
+}

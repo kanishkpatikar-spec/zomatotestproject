@@ -1,0 +1,330 @@
+.sidebar {
+  width: 360px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 88px;
+  align-self: flex-start;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  padding-right: 4px;
+  padding-bottom: var(--unit-lg);
+}
+
+.filterPanel {
+  border-radius: var(--radius-card);
+  padding: var(--unit-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-lg);
+}
+
+.filterHeader h2 {
+  color: var(--on-surface);
+  margin-bottom: 4px;
+  font-size: 26px;
+}
+
+.filterHeader p {
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.filterFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-md);
+  flex: 1;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--unit-sm);
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+}
+
+.fieldLabel .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+.iconLeft {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--on-surface-variant);
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.iconRight {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--on-surface-variant);
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.formSelect {
+  width: 100%;
+  background: rgba(46, 53, 63, 0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 10px 40px 10px 42px;
+  color: var(--on-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formSelect.noIconLeft {
+  padding-left: 14px;
+}
+
+.optionItem {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.formSelect:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 2px rgba(226, 55, 68, 0.2);
+}
+
+.formSelect:hover {
+  border-color: rgba(255,255,255,0.2);
+}
+
+.segmentedControl {
+  display: flex;
+  background: rgba(46, 53, 63, 0.3);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+}
+
+.segBtn {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.03em;
+}
+
+.segBtn:hover:not(.active) {
+  background: rgba(255,255,255,0.05);
+  color: var(--on-surface);
+}
+
+.segBtn.active {
+  background: var(--brand-red);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 2px 8px rgba(226, 55, 68, 0.3);
+}
+
+.starRating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.starRating span {
+  font-size: 26px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.2);
+  transition: color 0.15s, transform 0.15s;
+  user-select: none;
+}
+
+.starRating span.filled {
+  color: #FFD700;
+  font-variation-settings: 'FILL' 1;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.starRating span:hover {
+  transform: scale(1.15);
+}
+
+.ratingValue {
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.fieldLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.charCount {
+  font-size: 11px;
+  color: rgba(228, 190, 188, 0.4);
+}
+
+.formTextarea {
+  width: 100%;
+  background: rgba(46, 53, 63, 0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  color: var(--on-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  resize: none;
+  height: 90px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formTextarea::placeholder { color: rgba(228, 190, 188, 0.35); }
+
+.formTextarea:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 2px rgba(226, 55, 68, 0.15);
+}
+
+.sliderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.sliderLabel {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sliderValue {
+  color: var(--brand-red);
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.formRange {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-full);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.formRange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(226,55,68,0.5);
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: transform 0.15s;
+}
+
+.formRange::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.btnPrimary {
+  width: 100%;
+  background: var(--brand-red);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 14px var(--unit-md);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-red);
+  margin-top: auto;
+}
+
+.btnPrimary:hover {
+  background: #c72e3a;
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px 4px rgba(226, 55, 68, 0.4);
+}
+
+.btnPrimary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-red);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinnerIcon {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.btnIcon {
+  margin-right: 4px;
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    width: 100%;
+    position: static;
+    max-height: none;
+  }
+}

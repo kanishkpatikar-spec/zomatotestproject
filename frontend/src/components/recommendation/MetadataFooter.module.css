@@ -1,0 +1,22 @@
+.metadataFooter {
+  margin-top: 8px;
+  padding-top: var(--unit-md);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.metadataFooter p {
+  font-family: monospace;
+  font-size: 11px;
+  color: rgba(220, 227, 240, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.sep {
+  opacity: 0.4;
+}
