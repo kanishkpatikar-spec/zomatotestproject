@@ -15,11 +15,12 @@ export default function PreferenceForm({ onSubmit, loading }) {
 
   useEffect(() => {
     // Try to load locations and cuisines from API
+    const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
     async function loadData() {
       try {
         const [locRes, cuiRes] = await Promise.all([
-          fetch('http://localhost:8000/api/locations'),
-          fetch('http://localhost:8000/api/cuisines')
+          fetch(`${API_BASE}/api/locations`),
+          fetch(`${API_BASE}/api/cuisines`)
         ]);
         if (locRes.ok) {
           const data = await locRes.json();
@@ -32,7 +33,7 @@ export default function PreferenceForm({ onSubmit, loading }) {
           else if (Array.isArray(data)) setCuisines(data);
         }
       } catch (err) {
-        // Fallback or ignore
+        // Fallback to static lists
       }
     }
     loadData();
@@ -84,7 +85,7 @@ export default function PreferenceForm({ onSubmit, loading }) {
                 onChange={(e) => setLocation(e.target.value)}
                 required
               >
-                <option value="" disabled>Select a city...</option>
+                <option value="" disabled>Select a location...</option>
                 {displayLocations.map(loc => (
                   <option key={loc} value={loc} className={styles.optionItem}>{loc}</option>
                 ))}
