@@ -53,3 +53,6 @@ htmlcov/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Personal/Interview
+script.md
